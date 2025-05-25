@@ -20,8 +20,8 @@ startorte <- c("Stadtamt Leonding", "Gemeindeamt Gallneukirchen", "Stadtamt Ansf
                "Gemeindeamt Ottensheim", "Gemeindeamt Bad Leonfelden", 
                "Gemeindeamt Wilhering")
 
-zielorte <- c("Linz Hauptbahnhof", "Prinz-Eugen-Strasse 22, 4020 Linz", 
-              "Johannes-Kepler-Universität Linz")
+zielorte <- c("Linz Hauptbahnhof", "Prinz-Eugen-Strasse 22, 4020 Linz") 
+              #"Johannes-Kepler-Universität Linz")
 
 # Zeitabfragefunktion
 time_query <- function(start, ziel) {
@@ -61,7 +61,7 @@ run_abfrage <- function() {
   for (start in startorte) {
     for (ziel in zielorte) {
       hin_time <- time_query(start, ziel)
-      retour_time <- time_query(ziel, start)
+      #retour_time <- time_query(ziel, start)
       #hin_roads <- check_road_usage(start, ziel)
       #retour_roads <- check_road_usage(ziel, start)
       
@@ -77,15 +77,15 @@ run_abfrage <- function() {
         #b129 = hin_roads["B129"]
       )
       
-      pendler_ergebnis[[length(pendler_ergebnis) + 1]] <- data.frame(
-        datum_uhrzeit = abfragezeit,
-        richtung = "Retour",
-        startort = ziel,
-        zielort = start,
-        fahrtzeit_minuten = retour_time
+      # pendler_ergebnis[[length(pendler_ergebnis) + 1]] <- data.frame(
+      #   datum_uhrzeit = abfragezeit,
+      #   richtung = "Retour",
+      #   startort = ziel,
+      #   zielort = start,
+      #   fahrtzeit_minuten = retour_time
         #b127 = retour_roads["B127"],
         #b129 = retour_roads["B129"]
-      )
+      #)
     }
   }
   
