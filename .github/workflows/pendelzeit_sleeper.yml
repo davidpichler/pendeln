@@ -5,7 +5,9 @@ on:
 
 jobs:
   run_r_script:
-    runs-on: ubuntu-latest
+    # ubuntu-latest = 26.04 seit Mitte Nov. 2026: kein RSPM-Binary fuer later 1.4.1,
+    # Quell-Build scheitert an glibc/gcc 15 (pthread_once_t in tinycthread.h)
+    runs-on: ubuntu-24.04
 
     name: Run travel_time_google - sleeper
 
