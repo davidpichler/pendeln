@@ -7,3 +7,5 @@ output/
 output_git/
 renv/library/
 *.log
+analysis/
+archive/data/
