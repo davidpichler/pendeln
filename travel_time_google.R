@@ -1,5 +1,7 @@
 # Google API-Key setzen (ersetze mit deinem Schlüssel)
-set.api.key("AIzaSyDBsbOpAc2yhrSTxS14rcUk30J1XNOUX28")
+api_key <- Sys.getenv("GOOGLE_API_KEY")
+if (api_key == "") stop("GOOGLE_API_KEY not set (put it in .Renviron).")
+set.api.key(api_key)
 
 # Pendler-Startorte definieren
 startorte <- c("Leonding", "Gallneukirchen", "Ansfelden", 

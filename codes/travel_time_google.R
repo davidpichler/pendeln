@@ -5,7 +5,8 @@ library(googleway)
 running_on_github <- Sys.getenv("GITHUB_ACTIONS") == "true"
 
 # Set Google API key
-api_key <- "AIzaSyDBsbOpAc2yhrSTxS14rcUk30J1XNOUX28"
+api_key <- Sys.getenv("GOOGLE_API_KEY")
+if (api_key == "") stop("GOOGLE_API_KEY not set (put it in .Renviron).")
 set.api.key(api_key)
 set_key(api_key)
 
